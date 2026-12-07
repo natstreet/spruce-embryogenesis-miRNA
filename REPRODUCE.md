@@ -18,6 +18,10 @@ Run in this order. Each script writes to `results/`.
 | `Rscript scripts/stage_mapping_contributions.R` | contributions of single miRNAs and enrichment classes to the miRNA stage mapping |
 | `Rscript scripts/S6_FG89_GO.R` | GO enrichment of the genes behind the mRNA match of S6 with FG8-9 |
 | `Rscript scripts/GO_enrichment.R` | GO enrichment of target genes of supported pairs by series and by miRNA family (Tables S4, S5, S10; Figure 4) |
+| `Rscript scripts/sensitivity_P11601_123.R` | sensitivity check: zygotic-series miRNA DE with the unpaired library P11601_123 (stage uncertain, not quantified) added as a third Zem6 replicate (Table S1 legend, Methods S1); writes `results/sensitivity_P11601_123/` |
+| `Rscript scripts/sensitivity_S2_rep3.R` | sensitivity check: somatic-series miRNA DE without S2 replicate 3 (Methods S1); writes `results/sensitivity_S2_rep3.tsv` |
+| `Rscript scripts/TableS9_modules_excl_miR159MYB.R` | shuffled-target comparison for the conserved transcription-factor modules without the miR159-MYB pairs; writes `results/target_support_modules_excl_miR159.tsv` |
+| `Rscript scripts/catalogue_counts.R` | catalogue counts: replicate-checked sequences, their split by series, novel sequences, reads of the removed low-read library, sequences predicted only from unquantified libraries; writes `results/catalogue_counts.tsv` |
 
 ## 2. Figures
 Each script writes a PDF and a PNG to `figures/`.
@@ -40,6 +44,12 @@ Each script writes a PDF and a PNG to `figures/`.
 `scripts/fig_style.R` holds the shared figure style and is sourced by every figure script.
 
 ## 3. Tables read but not written by these scripts
+`data/miRNA_counts_P11601_123.tsv` was made from the per-library count file of the upstream pipeline with
+`upstream/R/build_P11601_123_counts.R`.
+`data/miRNA_counts_all_sequences.tsv.gz`, `data/miRNA_libraries_all.tsv` and `data/predicted_sequences_by_library.tsv.gz`
+were made from the count table and the miRDeep-P2 predictions of the upstream pipeline with
+`upstream/R/build_full_count_table.R`.
+
 Some tables in `results/` are processed tables behind the article that no script in this repository
 writes. Among them are the paired embryo-versus-gametophyte test (Supplementary Table S6), the miRNA
 classes and families, the target-pair support flags and annotation (Supplementary Table S8), the embryo signature index,
