@@ -1,12 +1,12 @@
-## Shuffled-target comparison (as in scripts/TableS9_chance_comparisons.R) for the conserved transcription-factor
-## modules without the miR159-MYB pairs. Uses the definitions, statistics and shuffling of TableS9_chance_comparisons.R
-## by running its code up to the first random draw, so the pair sets and counts are the same as in Supplementary Table S9.
+## Shuffled-target comparison (as in scripts/TableS11_chance_comparisons.R) for the conserved transcription-factor
+## modules without the miR159-MYB pairs. Uses the definitions, statistics and shuffling of TableS11_chance_comparisons.R
+## by running its code up to the first random draw, so the pair sets and counts are the same as in Supplementary Table S11.
 ## Set A: module pairs minus every pair in the miR159 module (the pair is dropped even if it also belongs to another module).
-## Set B: pairs in any module other than miR159 (the TableS9 "TF modules excl. miR159" set).
-## Control: the full module set with the seed used in TableS9 must reproduce the deposited row.
+## Set B: pairs in any module other than miR159 (the TableS11 "TF modules excl. miR159" set).
+## Control: the full module set with the seed used in TableS11 must reproduce the deposited row.
 ## Output: results/target_support_modules_excl_miR159.tsv
-Sys.setenv(OUT_PREFIX = file.path(tempdir(), "tableS9_"))     # keeps TableS9's own by-family output out of results/
-src <- readLines("scripts/TableS9_chance_comparisons.R")
+Sys.setenv(OUT_PREFIX = file.path(tempdir(), "tableS11_"))     # keeps TableS11's own by-family output out of results/
+src <- readLines("scripts/TableS11_chance_comparisons.R")
 stop_at <- grep("^set\\.seed\\(7\\)", src); stopifnot(length(stop_at) == 1)
 eval(parse(text = src[1:(stop_at - 1)]))
 

@@ -1,6 +1,6 @@
 ## GO enrichment among the target genes of supported pairs: topGO parent-child algorithm, Fisher's exact
 ## test, terms kept at BH <= 0.05. Series level (Supplementary Tables S4 and S5, Figure 4) and per miRNA
-## family and arm (Supplementary Table S10).
+## family and arm (Supplementary Table S6).
 ## GO annotation: data/GO_annotation_Pabies2.tsv.gz, restricted to terms in the Arabidopsis GO annotation (see below).
 ## Background genes: vst > 0 in at least two libraries of data/mRNA_vst_SE.rds and data/mRNA_vst_ZE.rds.
 ## Usage, from the deposit root: Rscript scripts/GO_enrichment.R

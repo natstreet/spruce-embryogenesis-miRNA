@@ -38,19 +38,19 @@ pA <- ggplot(A, aes(y = set)) +
   theme_ms() + tag_theme()
 
 ## ---- B: miR159-MYB counts against random genes ---------------------------------
-## 28 miR159-MYB pairs, 27 of them with the three GAMYB genes; the 28th
-## (Picea_mature_4734 with PA_chr06_G004097) is a MYB gene without the GAMYB label
+## the miR159-MYB pairs, all with the three GAMYB genes
 rg <- read_tsv("results/target_support_chance_random_genes.tsv", show_col_types = FALSE)
 labB <- c(opp = "DE in opposite directions", same = "DE in the same direction",
           negcor = "Negatively correlated", poscor = "Positively correlated")
 B <- rg %>% filter(subset == "miR159, MYB targets", stat %in% names(labB)) %>%
   mutate(stat = factor(labB[stat], levels = rev(labB)))
+nB <- unique(B$n_pairs); stopifnot(length(nB) == 1)
 pB <- ggplot(B, aes(y = stat)) +
   geom_errorbarh(aes(xmin = null_lo, xmax = null_hi), height = 0.25, linewidth = 0.4, colour = COL_GREY, show.legend = FALSE) +
   geom_point(aes(x = null_median, colour = KEY_E), shape = 124, size = 3) +
   geom_point(aes(x = observed, colour = KEY_O), size = 1.8) + key_scale +
   scale_x_continuous(limits = c(0, 13), breaks = seq(0, 12, 4)) +
-  labs(x = expression("miR159 and "*italic(MYB)*" pairs (of 28)"), y = NULL,
+  labs(x = bquote("miR159 and "*italic(MYB)*" pairs (of "*.(nB)*")"), y = NULL,
        title = NULL) +
   theme_ms() + tag_theme()
 

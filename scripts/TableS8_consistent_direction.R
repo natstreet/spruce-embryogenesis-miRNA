@@ -1,7 +1,7 @@
-## Supplementary Table S11: for each miRNA DE in only one series, the change at the matching developmental
+## Supplementary Table S8: for each miRNA DE in only one series, the change at the matching developmental
 ## phase of the other series (same limma model, eBayes without a fold-change threshold; P < 0.05, and BH < 0.05).
 ## Inputs: data/miRNA_counts_DESeqDataSet.rds, results/miRNA_DE/*_miRresults.csv, results/miRNA_class.tsv
-## Output: results/TableS11_consistent_direction.tsv
+## Output: results/TableS8_consistent_direction.tsv
 suppressPackageStartupMessages({library(DESeq2); library(limma); library(edgeR)})
 lv <- function(x) sub("^([A-Z]+)(.*)$", "\\1_\\2", x)
 mk <- function(x) make.names(x)
@@ -75,5 +75,5 @@ cls <- read.delim("results/miRNA_class.tsv"); out$miRNA_class <- cls$class[match
 out <- out[, c("miRNA", "miRNA_class", "DE_only_in", "DE_transitions", "matched_transitions_other_series",
                "result_P_0.05", "result_BH_0.05")]
 out <- out[order(out$DE_only_in != "zygotic series", as.integer(sub("Picea_mature_", "", out$miRNA))), ]
-write.table(out, "results/TableS11_consistent_direction.tsv", sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(out, "results/TableS8_consistent_direction.tsv", sep = "\t", quote = FALSE, row.names = FALSE)
 print(table(out$result_P_0.05, out$DE_only_in)); print(table(out$result_BH_0.05, out$DE_only_in))

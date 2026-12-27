@@ -269,7 +269,7 @@ family_check <- matureDF %>%
   arrange(min_pid)
 saveRDS(family_check, here("data/analysis/results/family_check.rds"))
 
-# Axtell and Meyers (2018) figure 3, all, with Claude's comment
+# Axtell and Meyers (2018) figure 3, all
 conservedFam <- family_check %>% 
   filter(family %in% c(
     "miR156", # core deeply-conserved in land plant
@@ -872,7 +872,7 @@ test <- matureDF %>%
 # reverse comp 1005 TCATAAACCACCGGGGCCCAGA
 # they just have many G and C, but the 5p and 3p are not similar
 
-# Axtell and Meyers (2018) figure 3, all, with Claude's comment
+# Axtell and Meyers (2018) figure 3, all
 conservedFam <- family_check %>% 
   filter(family %in% c(
     "miR156", # core deeply-conserved in land plant

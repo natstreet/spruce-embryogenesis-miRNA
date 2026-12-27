@@ -33,9 +33,9 @@ tp <- read_tsv("data/predicted_target_pairs.tsv", show_col_types = FALSE) %>%
 stopifnot(!any(tp$negCorr & !(tp$isSE | tp$isZE)))
 ann <- read_tsv("results/supported_target_pairs_annotated.tsv", show_col_types = FALSE) %>%
   select(miRNA, target, family, arm, annotation) %>% distinct(miRNA, target, .keep_all = TRUE)
-## family assignment as in Supplementary Table S8 (Picea_mature_1209 has no family)
-famS8 <- read_tsv("results/supported_pair_family_TableS8.tsv", show_col_types = FALSE)
-ann <- ann %>% select(-family) %>% left_join(famS8, by = c("miRNA", "target"))
+## family assignment as in Supplementary Table S10 (Picea_mature_1209 has no family)
+fam_pairs <- read_tsv("results/supported_pair_family_TableS10.tsv", show_col_types = FALSE)
+ann <- ann %>% select(-family) %>% left_join(fam_pairs, by = c("miRNA", "target"))
 
 ## miRNA direction per transition, in developmental direction
 de <- list.files("results/miRNA_DE", pattern = "_miRresults.csv$", full.names = TRUE)

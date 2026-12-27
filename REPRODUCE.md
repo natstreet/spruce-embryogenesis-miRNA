@@ -9,18 +9,18 @@ Run in this order. Each script writes to `results/`.
 |---|---|
 | `Rscript scripts/DE_stages_voomQWB.R` | stage-to-stage DE for miRNAs and mRNAs (limma voomWithQualityWeights) |
 | `Rscript scripts/correlation_support.R` | within-dataset correlation of DE miRNAs with their predicted target genes |
-| `Rscript scripts/TableS9_chance_comparisons.R` | expression support of predicted pairs compared with shuffled targets and random genes (Table S9; Figure 6A, B) |
+| `Rscript scripts/TableS11_chance_comparisons.R` | expression support of predicted pairs compared with shuffled targets and random genes (Table S11; Figure 6A, B) |
 | `Rscript scripts/stage_mapping_mRNA.R` | mRNA stage mapping between the somatic and zygotic series (Figure 5, lower panel) |
 | `Rscript scripts/S5_mapping_all_Zem_stages.R` | correlation of S5 with every zygotic embryo stage for miRNA and target gene sets (Figure S5B) |
 | `Rscript scripts/TableS7_overlap.R` | overlap of DE miRNAs between somatic culture transitions and zygotic transitions (Table S7) |
-| `Rscript scripts/TableS11_consistent_direction.R` | change at the matching developmental phase of the other series for miRNAs DE in only one series (Table S11) |
+| `Rscript scripts/TableS8_consistent_direction.R` | change at the matching developmental phase of the other series for miRNAs DE in only one series (Table S8) |
 | `Rscript scripts/desiccation_change.R` | change of the 147 embryo-enriched miRNAs at the somatic desiccation treatment and during zygotic desiccation in the cone |
 | `Rscript scripts/stage_mapping_contributions.R` | contributions of single miRNAs and enrichment classes to the miRNA stage mapping |
 | `Rscript scripts/S6_FG89_GO.R` | GO enrichment of the genes behind the mRNA match of S6 with FG8-9 |
-| `Rscript scripts/GO_enrichment.R` | GO enrichment of target genes of supported pairs by series and by miRNA family (Tables S4, S5, S10; Figure 4) |
+| `Rscript scripts/GO_enrichment.R` | GO enrichment of target genes of supported pairs by series and by miRNA family (Tables S4, S5, S6; Figure 4) |
 | `Rscript scripts/sensitivity_P11601_123.R` | sensitivity check: zygotic-series miRNA DE with the unpaired library P11601_123 (stage uncertain, not quantified) added as a third Zem6 replicate (Table S1 legend, Methods S1); writes `results/sensitivity_P11601_123/` |
 | `Rscript scripts/sensitivity_S2_rep3.R` | sensitivity check: somatic-series miRNA DE without S2 replicate 3 (Methods S1); writes `results/sensitivity_S2_rep3.tsv` |
-| `Rscript scripts/TableS9_modules_excl_miR159MYB.R` | shuffled-target comparison for the conserved transcription-factor modules without the miR159-MYB pairs; writes `results/target_support_modules_excl_miR159.tsv` |
+| `Rscript scripts/TableS11_modules_excl_miR159MYB.R` | shuffled-target comparison for the conserved transcription-factor modules without the miR159-MYB pairs; writes `results/target_support_modules_excl_miR159.tsv` |
 | `Rscript scripts/catalogue_counts.R` | catalogue counts: replicate-checked sequences, their split by series, novel sequences, reads of the removed low-read library, sequences predicted only from unquantified libraries; writes `results/catalogue_counts.tsv` |
 
 ## 2. Figures
@@ -51,8 +51,8 @@ were made from the count table and the miRDeep-P2 predictions of the upstream pi
 `upstream/R/build_full_count_table.R`.
 
 Some tables in `results/` are processed tables behind the article that no script in this repository
-writes. Among them are the paired embryo-versus-gametophyte test (Supplementary Table S6), the miRNA
-classes and families, the target-pair support flags and annotation (Supplementary Table S8), the embryo signature index,
+writes. Among them are the paired embryo-versus-gametophyte test (Supplementary Table S9), the miRNA
+classes and families, the target-pair support flags and annotation (Supplementary Table S10), the embryo signature index,
 the miRNA stage mapping and the Figure 1 panel data. `FILE_DESCRIPTIONS.txt` in the data archive describes each of them.
 
 ## 4. Software versions

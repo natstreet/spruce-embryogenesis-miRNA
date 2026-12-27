@@ -1,4 +1,4 @@
-## Supplementary Table S9 | expression support of predicted miRNA-target pairs compared with chance.
+## Supplementary Table S11 | expression support of predicted miRNA-target pairs compared with chance.
 ## For a set of pairs, five counts are computed:
 ##   opp       pairs in which the miRNA and the target were DE in opposite directions in at least one comparison
 ##   same      pairs in which both were DE in the same direction in at least one comparison
@@ -21,7 +21,7 @@
 ## miRNA families: the 'family' column of data/predicted_miRNA_catalogue.tsv. A miRNA with more than one family label
 ## (for example 'miR156|miR157') is treated as a member of each of its families.
 ## P = (k + 1) / (n + 1), where k is the number of the n random sets with a value at least as large as observed.
-## Usage, from the deposit root: Rscript scripts/TableS9_chance_comparisons.R
+## Usage, from the deposit root: Rscript scripts/TableS11_chance_comparisons.R
 ## Outputs: results/target_support_chance_shuffled_targets.tsv, results/target_support_chance_random_genes.tsv,
 ##   results/target_support_by_family.tsv (the five counts for the pairs of each conserved family with its expected target class)
 suppressPackageStartupMessages(library(data.table))
@@ -82,10 +82,12 @@ famv <- setNames(fam$family, fam[[1]]); famv[famv %in% c("", "NA")] <- NA
 desc <- read.delim(gzfile(DESCRIPTIONS), quote = "", stringsAsFactors = FALSE)
 blob <- setNames(tolower(paste(desc$eggnog_description, desc$eggnog_preferred_name, desc$interpro_description,
                                desc$interpro_panther_description)), desc$gene)
-rules <- c(miR156 = "squamosa|\\bspl", miR159 = "myb", miR319 = "\\btcp",
+## miR159: "Myb/SANT-like" is not matched, because it describes trihelix factors (PF13837) and not MYB factors (PF00249).
+## miR172: "AP2 domain" alone is not matched, because every AP2/ERF factor has it; the targets are APETALA2-type factors.
+rules <- c(miR156 = "squamosa|\\bspl", miR159 = "myb-like|\\bmyb[0-9]", miR319 = "\\btcp",
   miR160 = "auxin response factor|\\barf", miR167 = "auxin response factor|\\barf",
   miR164 = "\\bnac\\b|nac domain", miR165 = "hd-zip|homeobox", miR166 = "hd-zip|homeobox",
-  miR171 = "scarecrow|\\bgras|\\bscl", miR172 = "apetala|\\bap2",
+  miR171 = "scarecrow|\\bgras|\\bscl", miR172 = "apetala",
   miR396 = "growth-regulating|growth regulating|\\bgrf", miR397 = "laccase",
   miR398 = "superoxide dismutase|copper chaperone", miR408 = "plantacyanin|laccase|cupredoxin|blue copper",
   miR482 = "nb-arc|lrr|leucine|resistance|nbs|nucleotide binding|nucleotide-binding",
@@ -111,12 +113,14 @@ byfam <- do.call(rbind, lapply(fams_all, function(f) { o <- stat2(tp[inmod(f), c
 byfam <- byfam[order(-byfam$pairs, byfam$family), ]
 fwrite(byfam, paste0(OUT_PREFIX, "by_family.tsv"), sep = "\t")
 
+## three decimals; values below 0.001 keep two significant digits, because a permutation p-value is never zero
+round_p <- function(p) ifelse(p < 0.001, signif(p, 2), round(p, 3))
 summ <- function(q0, o, nl, label, extra = list()) {
   nl <- nl[complete.cases(nl), , drop = FALSE]
   d <- data.frame(subset = label, n_pairs = nrow(q0), stat = names(o), observed = round(o, 3),
              null_median = round(apply(nl, 2, median), 3),
              null_lo = round(apply(nl, 2, quantile, 0.025), 3), null_hi = round(apply(nl, 2, quantile, 0.975), 3),
-             p_upper = round((colSums(nl >= matrix(o, nrow(nl), length(o), byrow = TRUE)) + 1) / (nrow(nl) + 1), 3),
+             p_upper = round_p((colSums(nl >= matrix(o, nrow(nl), length(o), byrow = TRUE)) + 1) / (nrow(nl) + 1)),
              row.names = NULL)
   if (length(extra)) d <- cbind(d[1], as.data.frame(extra), d[-1])
   d }

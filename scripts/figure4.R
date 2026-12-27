@@ -1,5 +1,5 @@
 ## Figure 4 | GO terms enriched among the targets of supported pairs
-## Family-level enrichment is in Supplementary Table S10 and has no panel.
+## Family-level enrichment is in Supplementary Table S6 and has no panel.
 source("scripts/fig_style.R")
 
 g <- read.delim("results/GO_terms_Figure4.tsv", stringsAsFactors = FALSE) %>%
