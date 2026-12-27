@@ -52,7 +52,7 @@ PDF and a PNG to `figures/`. `figure6.R` and `figureS4.R` also write the plotted
 
 ## Citation
 Please cite the article, the data item (https://doi.org/10.17044/scilifelab.35037526) and, for the
-code, version 1.0.5 archived at Zenodo (https://doi.org/10.5281/zenodo.24307185). `CITATION.cff` gives the
+code, version 1.0.5 archived at Zenodo (https://doi.org/10.5281/zenodo.25698323). `CITATION.cff` gives the
 citation in machine-readable form.
 
 ## Licence

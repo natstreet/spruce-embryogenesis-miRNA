@@ -4,6 +4,7 @@ title: "miRNA dynamics in Norway spruce embryogenesis: analysis code"
 type: software
 license: MIT
 version: "1.0.5"
+doi: "10.5281/zenodo.25698323"
 date-released: "2026-12-27"
 authors:
   - family-names: "Street"
