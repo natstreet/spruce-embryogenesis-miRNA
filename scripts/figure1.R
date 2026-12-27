@@ -148,12 +148,14 @@ pca_panel <- function(mat, libs, title) {
   ## one label per tissue and stage, placed at the group centroid
   cen <- d %>% group_by(tissue, stage) %>%
     summarise(PC1 = mean(PC1), PC2 = mean(PC2), .groups = "drop")
+  ## the libraries are added with empty labels so that the stage labels avoid their points
+  lab <- bind_rows(cen, d %>% transmute(tissue, stage = "", PC1, PC2))
   ggplot(d, aes(PC1, PC2, colour = tissue)) +
     geom_point(size = 1.1, alpha = 0.9) +
-    ggrepel::geom_text_repel(data = cen, aes(label = stage), size = SZ_TICK / .pt,
+    ggrepel::geom_text_repel(data = lab, aes(label = stage), size = SZ_TICK / .pt,
                              show.legend = FALSE, min.segment.length = 0.15,
-                             segment.size = 0.15, box.padding = 0.15,
-                             point.padding = 0.1, max.overlaps = 40,
+                             segment.size = 0.15, box.padding = 0.2,
+                             point.padding = 0.15, max.overlaps = Inf,
                              bg.color = "white", bg.r = 0.12, seed = 1) +
     ## seedlings are excluded from every expression comparison, so the scale is
     ## limited to the tissues present here; SDL still appears in panel B, which

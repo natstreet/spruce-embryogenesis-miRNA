@@ -10,19 +10,20 @@ invisible(Sys.setlocale("LC_COLLATE", "C"))   # sort order of labels and legend 
 MM_SINGLE <- 84
 MM_DOUBLE <- 174
 
-## three font sizes, one for each role
+## font sizes, one for each role; the journal asks for lettering of at least 8 pt at print size.
+## The supplementary figures use smaller annotation and tick labels, set at the top of their scripts.
 SZ_BASE <- 8   # titles, axis labels, series identity
-SZ_ANN  <- 7   # legend and annotation
-SZ_TICK <- 6   # tick labels
+SZ_ANN  <- 8   # legend and annotation
+SZ_TICK <- 8   # tick labels
 
 ## Okabe-Ito colours, one per tissue
 COL_TISSUE <- c(SD = "#CC79A7", FG = "#D55E00", Zem = "#0072B2",
                 Sem = "#009E73", SDL = "#E69F00")
 ## series colours: reddish purple for the zygotic series and green for the somatic
-## series; vermillion means "higher in the later stage" in Figures 2, 5 and 6
+## series; in Figure 2, vermillion means "higher in the later stage"
 COL_SERIES <- c(ZE = "#CC79A7", SE = "#009E73")
 COL_DIR    <- c(up = "#D55E00", down = "#0072B2")
-COL_ALARM  <- "#D55E00"   # reserved for flagged marks only
+COL_ALARM  <- "#D55E00"   # outlines and flagged marks
 COL_GREY   <- "grey55"
 COL_DIVERGE <- c("#2166AC", "#F7F7F7", "#B2182B")
 

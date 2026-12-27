@@ -6,7 +6,7 @@
 ## catalogue sequences predicted only from libraries that were not quantified (counting predictions of either arm, and
 ## counting mature-arm predictions only; the catalogue holds both arms).
 ## Inputs: data/miRNA_counts_all_sequences.tsv.gz, data/miRNA_libraries_all.tsv, data/replicate_checked_sequences.tsv,
-##   data/predicted_sequences_by_library.tsv.gz. Output: results/catalogue_counts.tsv
+##   data/predicted_sequences_by_library.tsv.gz, data/predicted_miRNA_catalogue.tsv. Output: results/catalogue_counts.tsv
 ct <- read.delim(gzfile("data/miRNA_counts_all_sequences.tsv.gz"), check.names = FALSE, stringsAsFactors = FALSE)
 cm <- as.matrix(ct[ct$sequence_id != "Unaligned", -1]); rownames(cm) <- ct$sequence_id[ct$sequence_id != "Unaligned"]
 catalogue <- read.delim("data/predicted_miRNA_catalogue.tsv", stringsAsFactors = FALSE)$id

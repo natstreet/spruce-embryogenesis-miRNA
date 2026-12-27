@@ -3,7 +3,7 @@
 ## family and arm (Supplementary Table S6).
 ## GO annotation: data/GO_annotation_Pabies2.tsv.gz, restricted to terms in the Arabidopsis GO annotation (see below).
 ## Background genes: vst > 0 in at least two libraries of data/mRNA_vst_SE.rds and data/mRNA_vst_ZE.rds.
-## Usage, from the deposit root: Rscript scripts/GO_enrichment.R
+## Usage, from the repository folder: Rscript scripts/GO_enrichment.R
 ## Outputs: results/GO/GO_terms.tsv, results/GO/GO_results.rds, results/GO_terms_Figure4.tsv
 suppressPackageStartupMessages({library(tidyverse); library(matrixStats); library(topGO); library(GO.db); library(org.At.tair.db)})
 invisible(Sys.setlocale("LC_COLLATE", "C"))   # locale-independent gene order within each term

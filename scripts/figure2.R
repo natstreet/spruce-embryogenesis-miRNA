@@ -61,7 +61,7 @@ bar_panel <- function(cs, title) {
                                  `lower in later stage` = COL_DIR[["down"]]),
                       name = NULL) +
     scale_y_continuous(labels = abs,
-                       expand = expansion(mult = c(0.16, 0.16))) +
+                       expand = expansion(mult = c(0.24, 0.24))) +
     labs(x = NULL, y = "DE miRNAs", title = title) +
     theme_ms() +
     theme(axis.text.x = element_text(angle = 45, hjust = 1),

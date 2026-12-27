@@ -3,8 +3,7 @@ message: "If you use this code, please cite the article and the data item."
 title: "miRNA dynamics in Norway spruce embryogenesis: analysis code"
 type: software
 license: MIT
-version: "1.0.4"
-doi: "10.5281/zenodo.25695072"
+version: "1.0.5"
 date-released: "2026-12-27"
 authors:
   - family-names: "Street"

@@ -8,9 +8,17 @@ Run in this order. Each script writes to `results/`.
 | Script | Output |
 |---|---|
 | `Rscript scripts/DE_stages_voomQWB.R` | stage-to-stage DE for miRNAs and mRNAs (limma voomWithQualityWeights) |
+| `Rscript scripts/figure1_panel_data.R` | class (known, variant, novel) of each predicted sequence, and the data behind Figure 1 (also read by Figures S2 and S4) |
+| `Rscript scripts/TableS9_paired_Zem_FG.R` | paired test of zygotic embryo against female gametophyte, with abundance percentiles (Table S9; Figure 3) |
+| `Rscript scripts/embryo_signature_index.R` | embryo signature index of each library (Figure S5A) |
+| `Rscript scripts/shared_novel_miRNAs.R` | novel miRNAs DE at both S2 to S3 and Zem8-9 to Zem10 (Figure S6) |
 | `Rscript scripts/correlation_support.R` | within-dataset correlation of DE miRNAs with their predicted target genes |
+| `Rscript scripts/TableS10_supported_pairs.R` | predicted pairs with expression support, their annotation and miRNA family (Table S10) |
+| `Rscript scripts/miR159_GAMYB_tables.R` | miR159-GAMYB pairs, and expression of miR159 and GAMYB in each library (Figure 6C) |
 | `Rscript scripts/TableS11_chance_comparisons.R` | expression support of predicted pairs compared with shuffled targets and random genes (Table S11; Figure 6A, B) |
+| `Rscript scripts/stage_mapping_miRNA.R` | miRNA stage mapping between the somatic and zygotic series (Figure 5, upper panel) |
 | `Rscript scripts/stage_mapping_mRNA.R` | mRNA stage mapping between the somatic and zygotic series (Figure 5, lower panel) |
+| `Rscript scripts/stage_mapping_stability.R` | stage mapping of single somatic replicates, resampling of features and random gene sets (Methods S1); writes `results/stage_mapping_replicates.tsv` and `results/stage_mapping_resampling_*.tsv` |
 | `Rscript scripts/S5_mapping_all_Zem_stages.R` | correlation of S5 with every zygotic embryo stage for miRNA and target gene sets (Figure S5B) |
 | `Rscript scripts/TableS7_overlap.R` | overlap of DE miRNAs between somatic culture transitions and zygotic transitions (Table S7) |
 | `Rscript scripts/TableS8_consistent_direction.R` | change at the matching developmental phase of the other series for miRNAs DE in only one series (Table S8) |
@@ -43,17 +51,23 @@ Each script writes a PDF and a PNG to `figures/`.
 
 `scripts/fig_style.R` holds the shared figure style and is sourced by every figure script.
 
-## 3. Tables read but not written by these scripts
+## 3. Files not written by these scripts
 `data/miRNA_counts_P11601_123.tsv` was made from the per-library count file of the upstream pipeline with
 `upstream/R/build_P11601_123_counts.R`.
 `data/miRNA_counts_all_sequences.tsv.gz`, `data/miRNA_libraries_all.tsv` and `data/predicted_sequences_by_library.tsv.gz`
 were made from the count table and the miRDeep-P2 predictions of the upstream pipeline with
 `upstream/R/build_full_count_table.R`.
 
-Some tables in `results/` are processed tables behind the article that no script in this repository
-writes. Among them are the paired embryo-versus-gametophyte test (Supplementary Table S9), the miRNA
-classes and families, the target-pair support flags and annotation (Supplementary Table S10), the embryo signature index,
-the miRNA stage mapping and the Figure 1 panel data. `FILE_DESCRIPTIONS.txt` in the data archive describes each of them.
+`data/target_gene_annotation.tsv.gz` holds the *P. abies* v2.0 annotation of the predicted target genes, used in Table S10.
+
+Two sets of files in `results/` are not written by a script in this repository:
+- `results/variant_miRNA_DE_end_comparison.tsv` compares each DE variant miRNA with its best-matching reference sequence.
+- `results/target_protein_matches/` holds the output of the `blastp` and `hmmsearch` runs that name the ERF genes and the
+  conserved targets after their closest Arabidopsis proteins.
+
+The scripts write the same values as the deposited tables, but the order of rows can differ, and
+`results/Zem_vs_FG_enrichment.tsv` in the archive has one more column (`family_source`, the origin of the family name).
+Resampled values are reproducible because the random seed is set in the script.
 
 ## 4. Software versions
 R 4.4.3 with DESeq2 1.46.0, limma 3.62.1, edgeR 4.4.0, topGO 2.58.0, GO.db 3.20.0 and

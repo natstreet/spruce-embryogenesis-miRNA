@@ -4,7 +4,9 @@
 ## The somatic split uses the somatic embryo libraries S1-S6 only (f1b$Sem); the
 ## seedling libraries S7-S8 are excluded, as everywhere else in the paper.
 ## Members detected only in seedlings are shown as their own group.
+## Also writes the plotted counts to results/FigureS4_family_counts.tsv.
 source("scripts/fig_style.R")
+SZ_ANN <- 7; SZ_TICK <- 6   # smaller lettering in the supplementary figures
 
 dat <- readRDS("results/figure1_panel_data.rds")
 foc <- dat$focal

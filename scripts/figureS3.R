@@ -3,6 +3,7 @@
 ## DE = adjusted p < 0.01 in at least one transition (results/miRNA_DE). Supports the
 ## Results sentence on 21-nt length and 5' U (Figure 2A groups).
 source("scripts/fig_style.R")
+SZ_ANN <- 7; SZ_TICK <- 6   # smaller lettering in the supplementary figures
 de <- list.files("results/miRNA_DE", full.names = TRUE)
 get_de <- function(f) { d <- read.csv(f); d$miR[!is.na(d$padj) & d$padj < 0.01 & d$miR != "Unaligned"] }
 deSE <- unique(unlist(lapply(de[grepl("/SE", de)], get_de)))

@@ -1,4 +1,4 @@
-#!/hpc2n/eb/software/Python/3.11.5-GCCcore-13.2.0/bin/python
+#!/usr/bin/env python3
 # modified from codes of Dr Ahsan Z Rizvi
 # to read fastq, by Fai Theerarat Kochakarn
 #########################

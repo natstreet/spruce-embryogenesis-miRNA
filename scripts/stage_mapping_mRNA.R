@@ -24,6 +24,6 @@ score[!expressed] <- -Inf
 keep <- order(score, decreasing = TRUE)[1:5000]
 M <- cor(Sm[keep, ] - rowMeans(Sm[keep, ]), Zm[keep, ] - rowMeans(Zm[keep, ]),
          method = "spearman")
-write.table(data.frame(SE = rownames(M), round(M, 3), check.names = FALSE),
+write.table(data.frame(SE = rownames(M), round(M, 6), check.names = FALSE),
             "results/stage_mapping_mRNA.tsv", sep = "\t", quote = FALSE, row.names = FALSE)
 cat("expressed in both:", sum(expressed), "\n")

@@ -1,6 +1,7 @@
 ## Supplementary Figure S5 | the embryo miRNA signature across development, and
 ## whether the predicted targets of miRNAs share the advanced miRNA state of S5
 source("scripts/fig_style.R")
+SZ_ANN <- 7; SZ_TICK <- 6   # smaller lettering in the supplementary figures
 suppressPackageStartupMessages(library(patchwork))
 
 ## ---- A  embryo signature index ---------------------------------------------
@@ -77,5 +78,5 @@ pC <- ggplot(cl, aes(pos, v)) +
   theme_ms()
 
 figS6 <- (free(pA) / pB / free(pC)) + plot_layout(heights = c(1, 1.05, 0.9)) + plot_annotation(tag_levels = "A") & tag_theme()
-cat("S6 index means:\n"); print(as.data.frame(mean6 %>% mutate(index = round(index, 2))), row.names = FALSE)
+cat("embryo signature index, stage means:\n"); print(as.data.frame(mean6 %>% mutate(index = round(index, 2))), row.names = FALSE)
 save_fig(figS6, "FigureS5", MM_DOUBLE, 205)

@@ -42,7 +42,7 @@ dep_same <- sapply(cc, function(z) { o <- read.csv(file.path("results/miRNA_DE",
   s <- o$miR[!is.na(o$padj) & o$padj < 0.01 & o$miR != "Unaligned"]
   setequal(s, c(base$calls[[z]]$up, base$calls[[z]]$dn)) })
 cat("baseline refit reproduces the deposited ZE DE calls in", sum(dep_same), "of", length(cc), "comparisons\n")
-if (!all(dep_same)) stop("BASELINE DOES NOT REPRODUCE; not interpreting")
+if (!all(dep_same)) stop("the refit without P11601_123 differs from results/miRNA_DE")
 
 tab <- do.call(rbind, lapply(cc, function(z) { b <- base$calls[[z]]; a <- alt$calls[[z]]
   bs <- c(b$up, b$dn); as <- c(a$up, a$dn)

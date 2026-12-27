@@ -4,6 +4,7 @@
 ## libraries), which lists the same libraries as the vst objects after the three
 ## low-quality libraries were removed.
 source("scripts/fig_style.R")
+SZ_ANN <- 7; SZ_TICK <- 6   # smaller lettering in the supplementary figures
 suppressPackageStartupMessages(library(SummarizedExperiment))
 
 dat <- readRDS("results/figure1_panel_data.rds")

@@ -12,7 +12,7 @@
 ## correlation_support.R, and only when the miRNA is DE in the dataset of the series.
 ## Comparison pairs:
 ##   (1) targets shuffled among the pairs of the set (target_support_chance_shuffled_targets.tsv);
-##   (2) targets replaced by genes drawn at random from the genes expressed in all three series
+##   (2) targets replaced by genes drawn at random from the genes with non-zero variance in all three series
 ##       (target_support_chance_random_genes.tsv).
 ## Pair sets: all predicted pairs; pairs predicted by all four programs; conserved families paired with their expected
 ## target class (keyword rules below, applied to the eggNOG, InterPro and PANTHER descriptions of the target, taken
@@ -21,7 +21,7 @@
 ## miRNA families: the 'family' column of data/predicted_miRNA_catalogue.tsv. A miRNA with more than one family label
 ## (for example 'miR156|miR157') is treated as a member of each of its families.
 ## P = (k + 1) / (n + 1), where k is the number of the n random sets with a value at least as large as observed.
-## Usage, from the deposit root: Rscript scripts/TableS11_chance_comparisons.R
+## Usage, from the repository folder: Rscript scripts/TableS11_chance_comparisons.R
 ## Outputs: results/target_support_chance_shuffled_targets.tsv, results/target_support_chance_random_genes.tsv,
 ##   results/target_support_by_family.tsv (the five counts for the pairs of each conserved family with its expected target class)
 suppressPackageStartupMessages(library(data.table))

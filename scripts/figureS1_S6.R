@@ -1,5 +1,6 @@
 ## Supplementary Figures S1 and S6
 source("scripts/fig_style.R")
+SZ_ANN <- 7; SZ_TICK <- 6   # smaller lettering in the supplementary figures
 
 ## ---- S1  length and 5' nucleotide of the replicate-checked sequences -------
 ## Grouped as the text describes them: sequences meeting the plant criteria,
@@ -35,7 +36,7 @@ figS1 <- pA + pB + plot_layout(widths = c(2.2, 1), guides = "collect") +
   plot_annotation(tag_levels = "A") & tag_theme() & theme(legend.position = "bottom")
 save_fig(figS1, "FigureS1", MM_DOUBLE, 95)
 
-## ---- S6  the seven miRNAs shared by S2->S3 and Zem8-9->Zem10 --------------
+## ---- S6  the novel miRNAs shared by S2->S3 and Zem8-9->Zem10 --------------
 s5 <- read.delim("results/FigureS6_shared_novel_miRNAs.tsv", stringsAsFactors = FALSE)
 COMP_LAB <- c(SE3_vs_SE2 = "S2\u2192S3\ntransfer to maturation medium",
               `ZE10_vs_ZE8-9` = "Zem8-9\u2192Zem10\nto dry seed",
@@ -44,7 +45,7 @@ s5 <- s5 %>% mutate(comp = factor(COMP_LAB[comp], levels = COMP_LAB),
                     id = sub("Picea_mature_", "", miR),
                     id = factor(id, levels = rev(unique(id[order(log2FoldChange[comp == COMP_LAB[1]])]))))
 lim <- max(abs(s5$log2FoldChange))
-figS5 <- ggplot(s5, aes(comp, id, fill = log2FoldChange)) +
+figS6 <- ggplot(s5, aes(comp, id, fill = log2FoldChange)) +
   geom_tile(colour = "white", linewidth = 0.4) +
   geom_text(aes(label = sprintf("%.1f%s", log2FoldChange, ifelse(DE, "*", ""))),
             size = SZ_TICK / .pt, colour = "grey10") +
@@ -55,4 +56,4 @@ figS5 <- ggplot(s5, aes(comp, id, fill = log2FoldChange)) +
   labs(x = NULL, y = "novel miRNA (Picea_mature identifier)",
        title = NULL) +
   theme_ms() + theme(panel.grid = element_blank(), legend.position = "right")
-save_fig(figS5, "FigureS6", MM_DOUBLE * 0.75, 75)
+save_fig(figS6, "FigureS6", MM_DOUBLE * 0.75, 75)

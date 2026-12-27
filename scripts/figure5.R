@@ -31,7 +31,7 @@ cat("best zygotic embryo match per somatic stage:\n")
 print(as.data.frame(best %>% select(layer, se, ze, rho)), row.names = FALSE)
 
 lim <- max(abs(m$rho))
-fig6 <- ggplot(m, aes(ze, se, fill = rho)) +
+fig5 <- ggplot(m, aes(ze, se, fill = rho)) +
   geom_tile(colour = "white", linewidth = 0.3) +
   geom_tile(data = best, colour = COL_ALARM, linewidth = 0.6, fill = NA) +
   geom_point(data = rowmax, shape = 17, size = 1.1, colour = "grey10",
@@ -43,7 +43,7 @@ fig6 <- ggplot(m, aes(ze, se, fill = rho)) +
   scale_fill_gradient2(low = COL_DIR[["down"]], mid = "white",
                        high = COL_DIR[["up"]], midpoint = 0,
                        limits = c(-lim, lim), name = "Spearman \u03c1",
-                       guide = guide_colourbar(barwidth = unit(28, "mm"),
+                       guide = guide_colourbar(barwidth = unit(45, "mm"),
                                                barheight = unit(2.5, "mm"),
                                                title.position = "top")) +
   scale_x_discrete(expand = c(0, 0), position = "top") +
@@ -53,4 +53,4 @@ fig6 <- ggplot(m, aes(ze, se, fill = rho)) +
   theme_ms() +
   theme(panel.grid = element_blank(), legend.position = "bottom",
         axis.text.x.top = element_text(angle = 45, hjust = 0))
-save_fig(fig6, "Figure5", MM_DOUBLE, 140)
+save_fig(fig5, "Figure5", MM_DOUBLE, 140)

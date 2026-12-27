@@ -3,6 +3,7 @@
 ##   results/target_support_chance_shuffled_targets.tsv  observed vs shuffled-target pairs
 ##   results/target_support_chance_random_genes.tsv     observed vs miRNA paired with random genes
 ##   results/miR159_GAMYB_vst_per_library.tsv           vst per library, centred per feature within series
+## Outputs: figures/Figure6.pdf and .png; results/figure6_panel_data.rds (the plotted values)
 source("scripts/fig_style.R")
 
 COL_FOCAL <- "#D55E00"   # observed value and miR159
@@ -22,9 +23,9 @@ setsA <- c("all predicted" = paste0("All predicted pairs\n(", npairs[["all predi
            "conserved transcription-factor modules" = paste0("Conserved TF modules\n(", npairs[["conserved transcription-factor modules"]], ")"))
 A <- sh %>% filter(subset %in% names(setsA), stat %in% c("opp_frac", "neg_frac")) %>%
   mutate(set = factor(setsA[subset], levels = rev(setsA)),
-         stat = factor(c(opp_frac = "Opposite DE\n(% of opposite + same)",
-                         neg_frac = "Negative correlation\n(% of significant)")[stat],
-                       levels = c("Opposite DE\n(% of opposite + same)", "Negative correlation\n(% of significant)")))
+         stat = factor(c(opp_frac = "Opposite DE\n(% of opposite\n+ same)",
+                         neg_frac = "Negative\ncorrelation\n(% of significant)")[stat],
+                       levels = c("Opposite DE\n(% of opposite\n+ same)", "Negative\ncorrelation\n(% of significant)")))
 pA <- ggplot(A, aes(y = set)) +
   geom_vline(xintercept = 50, linewidth = 0.25, colour = "grey70", linetype = "dashed") +
   geom_errorbarh(aes(xmin = 100 * null_lo, xmax = 100 * null_hi), height = 0.25,
@@ -32,7 +33,7 @@ pA <- ggplot(A, aes(y = set)) +
   geom_point(aes(x = 100 * null_median, colour = KEY_E), shape = 124, size = 3) +
   geom_point(aes(x = 100 * observed, colour = KEY_O), size = 1.8) + key_scale +
   facet_wrap(~ stat, nrow = 1) +
-  scale_x_continuous(limits = c(20, 80), breaks = seq(20, 80, 10)) +
+  scale_x_continuous(limits = c(20, 80), breaks = c(25, 50, 75)) +
   labs(x = "% of pairs", y = NULL,
        title = NULL) +
   theme_ms() + tag_theme()

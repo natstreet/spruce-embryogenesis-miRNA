@@ -1,11 +1,12 @@
 ## Supplementary Figure S7 | miRNA-mRNA target pairs with supporting evidence
 source("scripts/fig_style.R")
+SZ_ANN <- 7; SZ_TICK <- 6   # smaller lettering in the supplementary figures
 suppressPackageStartupMessages({
   library(ggVennDiagram); library(igraph); library(ggraph); library(tidygraph)
   library(ggrepel)
 })
-## Negative correlation is assessed within each dataset (SE libraries, zygotic
-## embryo libraries, female gametophyte libraries), not across pooled libraries,
+## Negative correlation is assessed within each dataset (somatic libraries,
+## seed + zygotic embryo libraries, seed + gametophyte libraries), not across pooled libraries,
 ## which would mix genotypes and sequencing batches.
 negc <- function(r, p) !is.na(r) & r < 0 & !is.na(p) & p < 0.05
 ## Opposite-DE comparisons per pair (miRNA and mRNA both DE, BH < 0.01 and
@@ -62,7 +63,7 @@ f3a <- list(
   "negative correlation" = which(tp$negCorr),
   "in SE"                = which(tp$isSE),
   "in ZE"                = which(tp$isZE))
-cat("Fig6A:", paste(names(f3a), lengths(f3a), sep = "="), "\n")
+cat("Panel A:", paste(names(f3a), lengths(f3a), sep = "="), "\n")
 pA <- ggVennDiagram(f3a, label = "count", label_alpha = 0,
                     label_size = SZ_TICK / .pt, set_size = SZ_ANN / .pt,
                     edge_size = 0.3) +
@@ -115,7 +116,7 @@ ev <- tp %>% filter(oppDE | negCorr | isSE | isZE) %>%
                             isZE ~ "ZE only", TRUE ~ "correlation only"),
          edge = case_when(negCorr & oppDE ~ "both",
                           negCorr ~ "negative correlation", TRUE ~ "opposite DE"))
-cat("Fig6D: families", n_distinct(ev$family), " targets", n_distinct(ev$target),
+cat("Panel D: families", n_distinct(ev$family), " targets", n_distinct(ev$target),
     " pairs", nrow(ev), "\n")
 edges <- ev %>% transmute(from = family, to = target, edge)
 nodes <- bind_rows(
@@ -174,7 +175,7 @@ fam_tr <- famev %>% group_by(family, comp) %>%
   summarise(n = n(), anycor = any(negCorr), .groups = "drop") %>%
   left_join(fam_memb, by = c("family", "comp"))
 stopifnot(!any(is.na(fam_tr$mlfc)))
-cat("Fig6E: cells", nrow(fam_tr), " with members disagreeing in sign",
+cat("Panel E: cells", nrow(fam_tr), " with members disagreeing in sign",
     sum(fam_tr$mixed), "\n")
 fam_tr <- fam_tr %>%
   mutate(series = factor(ifelse(grepl("^SE", comp), "Somatic series", "Zygotic series"),
@@ -208,7 +209,7 @@ pE <- fam_tr %>% mutate(family = factor(family, levels = famord)) %>%
         panel.grid = element_blank(), legend.position = "bottom",
         panel.spacing.x = unit(2, "mm"))
 
-fig3 <- pA + pB + pC + pD + pE +
+figS7 <- pA + pB + pC + pD + pE +
   plot_layout(design = "AABC\nDDEE\nDDEE", heights = c(1, 1.1, 1.1)) +
   plot_annotation(tag_levels = "A") & tag_theme()
-save_fig(fig3, "FigureS7", MM_DOUBLE, 210)
+save_fig(figS7, "FigureS7", MM_DOUBLE, 210)

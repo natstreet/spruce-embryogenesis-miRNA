@@ -8,7 +8,8 @@ Street, N.R., Rizvi, A.Z., Kochakarn, T., Lind Björs, J., Stojkovič, K., Canov
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24307185.svg)](https://doi.org/10.5281/zenodo.24307185)
 
-This repository contains the R scripts that reproduce the analyses, tables and figures of the article.
+This repository contains the R scripts that draw the figures of the article and produce most of its tables and
+results. `REPRODUCE.md` lists the few tables that come from other steps.
 The input data and the processed tables are archived separately (see **Data**); download them into
 the repository folder before running the scripts.
 
@@ -26,8 +27,8 @@ for predicted miRNA-target pairs, and run Gene Ontology (GO) enrichment of the s
       tar -xzf data.tar.gz
 
   This creates `data/` (counts, library metadata, expression matrices, miRNA catalogue, predicted
-  target pairs, GO annotation) and `results/` (the tables written by the scripts, and the processed
-  tables that the figure scripts read). `FILE_DESCRIPTIONS.txt` in the archive describes every file.
+  target pairs, GO annotation) and `results/` (the tables written by the scripts, and a few tables from
+  other steps). `FILE_DESCRIPTIONS.txt` in the archive describes every file.
 - **Raw sequencing reads**: European Nucleotide Archive (ENA), accession PRJEB72619.
 
 ## Processing of the raw reads
@@ -47,11 +48,11 @@ versions. To create the environment with conda or mamba:
 Run each script with `Rscript` from the repository folder; all paths are relative to it.
 `REPRODUCE.md` lists the script behind every figure and table, and the order in which to run them.
 The analysis scripts overwrite the corresponding tables in `results/`, and the figure scripts write a
-PDF and a PNG to `figures/`.
+PDF and a PNG to `figures/`. `figure6.R` and `figureS4.R` also write the plotted values to `results/`.
 
 ## Citation
 Please cite the article, the data item (https://doi.org/10.17044/scilifelab.35037526) and, for the
-code, version 1.0.4 archived at Zenodo (https://doi.org/10.5281/zenodo.25695072). `CITATION.cff` gives the
+code, version 1.0.5 archived at Zenodo (https://doi.org/10.5281/zenodo.24307185). `CITATION.cff` gives the
 citation in machine-readable form.
 
 ## Licence

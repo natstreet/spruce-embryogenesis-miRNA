@@ -6,9 +6,7 @@ suppressPackageStartupMessages(library(ggrepel))
 
 ## the identifier is the miR column
 ## Classification follows the Methods: BH-adjusted p < 0.01 and |log2FC| >= 1.
-## It is recomputed here from padj and log2FoldChange rather than read from the
-## enriched_deseq column, so the rule in the figure cannot drift from the rule
-## in the text.
+## It is computed here from padj and log2FoldChange.
 d <- read.delim("results/Zem_vs_FG_enrichment.tsv", stringsAsFactors = FALSE) %>%
   mutate(id = miR,
          enriched_rule = case_when(!is.na(padj) & padj < 0.01 & log2FoldChange >= 1 ~ "Zem",
@@ -65,8 +63,8 @@ long <- d %>% filter(!is.na(padj)) %>%
   select(id, cls, Zem = pct_Zem, FG = pct_FG, Sem = pct_Sem) %>%
   pivot_longer(c(Sem, Zem, FG), names_to = "tissue", values_to = "rank") %>%
   mutate(tissue = factor(tissue, levels = c("Sem", "Zem", "FG")),
-         grp = factor(ifelse(tissue == "Sem", "somatic embryos", "seed (defines classes)"),
-                      levels = c("somatic embryos", "seed (defines classes)")),
+         grp = factor(ifelse(tissue == "Sem", "somatic\nembryos", "seed\n(defines classes)"),
+                      levels = c("somatic\nembryos", "seed\n(defines classes)")),
          fade = tissue != "Sem",
          ckey = paste(cls, ifelse(fade, "seed", "Sem")))
 COL_FADE <- c(setNames(COL_CLS, paste(names(COL_CLS), "Sem")),
@@ -111,7 +109,7 @@ pC <- ggplot(cop, aes(rank, reorder(label, rank), colour = flag)) +
         legend.spacing.y = unit(0, "mm"),
         legend.box.margin = margin(-3, 0, 0, 0))
 
-fig5 <- pA + pB + pC +
+fig3 <- pA + pB + pC +
   plot_layout(design = "AB\nAC", widths = c(1.25, 1), heights = c(1, 1.15)) +
   plot_annotation(tag_levels = "A") & tag_theme()
-save_fig(fig5, "Figure3", MM_DOUBLE, 130)
+save_fig(fig3, "Figure3", MM_DOUBLE, 130)
